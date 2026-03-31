@@ -1,0 +1,19 @@
+import uvm_pkg::*;
+`include "uvm_macros.svh"s
+
+class apb_axi_scoreboard extends uvm_component;
+
+  `uvm_component_utils(apb_axi_scoreboard)
+
+  uvm_analysis_imp #(apb_axi_seq_item, apb_axi_scoreboard) mon_imp;
+
+  function new(string name, uvm_component parent);
+    super.new(name, parent);
+    mon_imp = new("mon_imp", this);
+  endfunction
+
+  function void write(apb_axi_seq_item tr);
+    `uvm_info("SCOREBOARD", $sformatf("Observed RDATA = %0h", tr.data), UVM_LOW)
+  endfunction
+
+endclass

@@ -1,0 +1,55 @@
+module tb_top;
+
+  logic clk = 0;
+  logic rst = 1;
+
+  always #5 clk = ~clk;
+
+  apb_axi_if intf(clk, rst);
+
+  // Instantiate your DUT here
+  axi_lite_to_apb_bridge dut (
+    .clk(clk),
+    .rst(rst),
+
+    .AWADDR(intf.AWADDR),
+    .AWVALID(intf.AWVALID),
+    .AWREADY(intf.AWREADY),
+
+    .WDATA(intf.WDATA),
+    .WVALID(intf.WVALID),
+    .WREADY(intf.WREADY),
+
+    .BRESP(intf.BRESP),
+    .BVALID(intf.BVALID),
+    .BREADY(intf.BREADY),
+
+    .ARADDR(intf.ARADDR),
+    .ARVALID(intf.ARVALID),
+    .ARREADY(intf.ARREADY),
+
+    .RDATA(intf.RDATA),
+    .RRESP(intf.RRESP),
+    .RVALID(intf.RVALID),
+    .RREADY(intf.RREADY),
+
+    .PSEL(intf.PSEL),
+    .PENABLE(intf.PENABLE),
+    .PWRITE(intf.PWRITE),
+    .PADDR(intf.PADDR),
+    .PWDATA(intf.PWDATA),
+    .PRDATA(intf.PRDATA),
+    .PREADY(intf.PREADY)
+  );
+
+  initial begin
+    rst = 1;
+    #20 rst = 0;
+  end
+
+  initial begin
+    uvm_config_db#(virtual apb_axi_if)::set(null, "*", "vif", intf);
+    run_test("apb_axi_env");
+  end
+
+endmodule
